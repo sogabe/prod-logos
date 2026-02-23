@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>製品認証マーク一覧 — JIS・JAS・PSE・CE・UL など 27マーク</title>
+  <style>
+    :root {
+      --japan-color: #c0392b;
+      --japan-light: #fef0ee;
+      --eu-color: #003399;
+      --eu-light: #eef2ff;
+      --na-color: #1a5276;
+      --na-light: #eaf4fb;
+      --asia-color: #7d3c98;
+      --asia-light: #f5eef8;
+      --intl-color: #1e8449;
+      --intl-light: #eafaf1;
+      --text: #1a1a1a;
+      --text-muted: #555;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #fff;
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      color: #a0aec0;
+      font-size: 0.9rem;
+    }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+    nav a:hover { background: var(--border); color: var(--text); }
+    nav a.japan { border-left: 3px solid var(--japan-color); }
+    nav a.eu    { border-left: 3px solid var(--eu-color); }
+    nav a.na    { border-left: 3px solid var(--na-color); }
+    nav a.asia  { border-left: 3px solid var(--asia-color); }
+    nav a.intl  { border-left: 3px solid var(--intl-color); }
+
+    main { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    .section-block {
+      margin-bottom: 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 3px solid currentColor;
+    }
+    .section-header h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .section-header .count {
+      font-size: 0.8rem;
+      background: currentColor;
+      color: #fff;
+      padding: 0.2rem 0.6rem;
+      border-radius: 10px;
+      opacity: 0.8;
+    }
+
+    .japan-section  .section-header { color: var(--japan-color); }
+    .eu-section     .section-header { color: var(--eu-color); }
+    .na-section     .section-header { color: var(--na-color); }
+    .asia-section   .section-header { color: var(--asia-color); }
+    .intl-section   .section-header { color: var(--intl-color); }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 0.9rem;
+    }
+
+    thead th {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .japan-section  thead { background: var(--japan-color); }
+    .eu-section     thead { background: var(--eu-color); }
+    .na-section     thead { background: var(--na-color); }
+    .asia-section   thead { background: var(--asia-color); }
+    .intl-section   thead { background: var(--intl-color); }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f0f4f8; }
+
+    td {
+      padding: 0.9rem 1rem;
+      vertical-align: middle;
+    }
+
+    .logo-cell {
+      width: 120px;
+      text-align: center;
+    }
+    .logo-cell img,
+    .logo-cell svg {
+      max-width: 90px;
+      max-height: 70px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .mark-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .mark-name-en {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      margin: 0.1rem 0.1rem 0.1rem 0;
+    }
+
+    .badge-safety    { background: #fdecea; color: #c0392b; }
+    .badge-food      { background: #e8f8e8; color: #1e8449; }
+    .badge-env       { background: #e0f7e0; color: #2e7d32; }
+    .badge-elec      { background: #e3f2fd; color: #1565c0; }
+    .badge-wireless  { background: #f3e5f5; color: #7b1fa2; }
+    .badge-energy    { background: #fff8e1; color: #f57f17; }
+    .badge-forest    { background: #e8f5e9; color: #2e7d32; }
+    .badge-trade     { background: #fff3e0; color: #e65100; }
+    .badge-quality   { background: #e3f2fd; color: #0d47a1; }
+    .badge-general   { background: #f5f5f5; color: #444; }
+    .badge-telecom   { background: #e8eaf6; color: #283593; }
+
+    .org {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .org strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    .desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 360px;
+      line-height: 1.5;
+    }
+
+    .mandatory-badge {
+      font-size: 0.68rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 8px;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+    .mandatory { background: #c0392b; color: #fff; }
+    .voluntary { background: #e0e0e0; color: #555; }
+
+    .image-note {
+      font-size: 0.65rem;
+      color: #aaa;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.4rem; }
+      .desc { max-width: 200px; font-size: 0.78rem; }
+      td { padding: 0.65rem 0.7rem; }
+      .logo-cell { width: 80px; }
+      .logo-cell img, .logo-cell svg { max-width: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>製品認証マーク一覧</h1>
+  <p>JIS・JAS・PSE・CE・UL など、日本および海外の主要な製品認証ロゴマーク <strong style="color:#e2e8f0">27マーク</strong> を5つの地域・カテゴリに分けて掲載しています</p>
+</header>
+
+<nav>
+  <a href="#japan" class="japan">🇯🇵 日本</a>
+  <a href="#eu" class="eu">🇪🇺 EU・ヨーロッパ</a>
+  <a href="#na" class="na">🇺🇸 北米</a>
+  <a href="#asia" class="asia">🌏 アジア</a>
+  <a href="#intl" class="intl">🌐 国際</a>
+</nav>
+
+<main>
+
+  <!-- ===== 日本 ===== -->
+  <section class="section-block japan-section" id="japan">
+    <div class="section-header">
+      <h2>🇯🇵 日本の認証マーク</h2>
+      <span class="count">10マーク</span>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ロゴ</th>
+            <th>マーク名</th>
+            <th>分野</th>
+            <th>対象製品</th>
+            <th>発行機関</th>
+            <th>概要</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/jis.svg" alt="JISマーク">
+            </td>
+            <td>
+              <div class="mark-name">JISマーク <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">Japan Industrial Standards</div>
+            </td>
+            <td><span class="badge badge-general">工業・一般</span></td>
+            <td>工業製品全般（鉄鋼、電線、建材、家電など）</td>
+            <td class="org"><strong>経済産業省</strong>登録認証機関による第三者認証</td>
+            <td class="desc">日本産業規格（JIS）への適合を示すマーク。製品の品質・安全・寸法などが国家規格に適合していることを証明する。2008年以降は任意表示制度に移行。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/jas.svg" alt="JASマーク">
+            </td>
+            <td>
+              <div class="mark-name">JASマーク <span class="mandatory-badge voluntary">任意</span></div>
+              <div class="mark-name-en">Japan Agricultural Standards</div>
+            </td>
+            <td><span class="badge badge-food">食品・農林水産</span></td>
+            <td>食品、農林産物、加工食品、飲料など</td>
+            <td class="org"><strong>農林水産省</strong>登録認証機関</td>
+            <td class="desc">日本農林規格（JAS）に適合した食品・農林産物に付けられるマーク。品質、規格、生産方法などが基準を満たすことを第三者が認証する。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <!-- 有機JAS: inline SVG representation based on official color -->
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="80">
+                <circle cx="60" cy="60" r="56" fill="#2d7a2d" stroke="#1a5a1a" stroke-width="3"/>
+                <text x="60" y="42" text-anchor="middle" fill="#fff" font-size="13" font-family="Arial,sans-serif" font-weight="bold">有機</text>
+                <text x="60" y="62" text-anchor="middle" fill="#fff" font-size="20" font-family="Arial,sans-serif" font-weight="bold">JAS</text>
+                <text x="60" y="82" text-anchor="middle" fill="#c8f0c8" font-size="9" font-family="Arial,sans-serif">ORGANIC</text>
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#90d090" stroke-width="1.5" stroke-dasharray="4,3"/>
+              </svg>
+              <div class="image-note">※SVG表現</div>
+            </td>
+            <td>
+              <div class="mark-name">有機JASマーク <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">Organic JAS</div>
+            </td>
+            <td><span class="badge badge-food">食品・農林水産</span><span class="badge badge-env">有機</span></td>
+            <td>有機農産物、有機加工食品、有機飼料など</td>
+            <td class="org"><strong>農林水産省</strong>登録認証機関</td>
+            <td class="desc">化学肥料・農薬を使わずに生産された有機農産物・食品に義務付けられるマーク。「有機」「オーガニック」表示には取得が必須。JAS法に基づく。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/pse_diamond.gif" alt="PSEマーク（菱形）">
+              <div class="image-note">特定電気用品</div>
+            </td>
+            <td>
+              <div class="mark-name">PSEマーク（菱形） <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">Product Safety Electrical（菱形）</div>
+            </td>
+            <td><span class="badge badge-elec">電気・電子</span><span class="badge badge-safety">安全</span></td>
+            <td>特定電気用品（ブレーカー、ケーブル、コンセント等 116品目）</td>
+            <td class="org"><strong>経済産業省</strong>・登録第三者認証機関</td>
+            <td class="desc">電気用品安全法（電安法）に基づく強制認証マーク。危険度が高い「特定電気用品」は菱形マークが必要で、第三者機関による認証が義務付けられている。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/pse_circle.gif" alt="PSEマーク（丸形）">
+              <div class="image-note">特定以外の電気用品</div>
+            </td>
+            <td>
+              <div class="mark-name">PSEマーク（丸形） <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">Product Safety Electrical（丸形）</div>
+            </td>
+            <td><span class="badge badge-elec">電気・電子</span><span class="badge badge-safety">安全</span></td>
+            <td>特定以外の電気用品（テレビ、洗濯機、電灯器具等 341品目）</td>
+            <td class="org"><strong>経済産業省</strong>・メーカー自主検査</td>
+            <td class="desc">電気用品安全法に基づく強制認証マーク。「特定以外の電気用品」はメーカーによる自主検査・確認後に丸形PSEを表示できる。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <!-- PSC mark: inline SVG representation -->
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="80">
+                <rect x="5" y="5" width="110" height="110" rx="12" fill="#003087" stroke="#001a5e" stroke-width="2"/>
+                <text x="60" y="52" text-anchor="middle" fill="#fff" font-size="32" font-family="Arial,sans-serif" font-weight="bold">PSC</text>
+                <line x1="15" y1="65" x2="105" y2="65" stroke="#fff" stroke-width="1.5" opacity="0.5"/>
+                <text x="60" y="82" text-anchor="middle" fill="#c0d0ff" font-size="9" font-family="Arial,sans-serif">製品安全</text>
+                <text x="60" y="96" text-anchor="middle" fill="#c0d0ff" font-size="8" font-family="Arial,sans-serif">Product Safety Consumer</text>
+              </svg>
+              <div class="image-note">※SVG表現</div>
+            </td>
+            <td>
+              <div class="mark-name">PSCマーク <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">Product Safety Consumer</div>
+            </td>
+            <td><span class="badge badge-safety">安全</span><span class="badge badge-general">消費財</span></td>
+            <td>乳幼児用ベッド、登山用ロープ、石油ストーブ、乗車用ヘルメット等（特定製品）</td>
+            <td class="org"><strong>経済産業省</strong>・登録検査機関</td>
+            <td class="desc">消費生活用製品安全法に基づく強制認証。特に危険性の高い消費生活用製品（特定製品・特別特定製品）に義務付けられ、第三者機関による確認が必要な品目もある。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <!-- SG mark: inline SVG representation -->
+              <svg viewBox="0 0 130 90" xmlns="http://www.w3.org/2000/svg" width="90">
+                <ellipse cx="65" cy="45" rx="60" ry="40" fill="#e8001a" stroke="#b0001a" stroke-width="2.5"/>
+                <text x="65" y="57" text-anchor="middle" fill="#fff" font-size="42" font-family="Arial,sans-serif" font-weight="bold">SG</text>
+              </svg>
+              <div class="image-note">※SVG表現</div>
+            </td>
+            <td>
+              <div class="mark-name">SGマーク <span class="mandatory-badge voluntary">任意</span></div>
+              <div class="mark-name-en">Safe Goods Mark</div>
+            </td>
+            <td><span class="badge badge-safety">安全</span><span class="badge badge-general">消費財</span></td>
+            <td>家庭用品全般（スポーツ用品、乗り物、家具、家電付属品など）</td>
+            <td class="org"><strong>一般財団法人製品安全協会</strong></td>
+            <td class="desc">製品安全協会が安全基準を定め、合格品に付与する任意マーク。製品による事故が発生した場合の賠償補償制度（最高1億円）が付帯している。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <!-- ST mark: inline SVG representation -->
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="80">
+                <circle cx="60" cy="60" r="56" fill="#f5a000" stroke="#d08000" stroke-width="2.5"/>
+                <text x="60" y="75" text-anchor="middle" fill="#fff" font-size="48" font-family="Arial,sans-serif" font-weight="900">ST</text>
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="2" opacity="0.3"/>
+              </svg>
+              <div class="image-note">※SVG表現</div>
+            </td>
+            <td>
+              <div class="mark-name">STマーク <span class="mandatory-badge voluntary">任意</span></div>
+              <div class="mark-name-en">Safety Toy Mark</div>
+            </td>
+            <td><span class="badge badge-safety">安全</span><span class="badge badge-general">玩具</span></td>
+            <td>国内で流通する玩具（おもちゃ）全般</td>
+            <td class="org"><strong>一般社団法人日本玩具協会</strong></td>
+            <td class="desc">玩具の安全基準（ST基準）に適合した製品に付与されるマーク。1971年制定。製品の設計・製造・材料について安全性を審査し、事故時の補償制度（最高5,000万円）も整備。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <!-- 統一省エネラベル: inline SVG -->
+              <svg viewBox="0 0 130 160" xmlns="http://www.w3.org/2000/svg" width="75">
+                <rect x="2" y="2" width="126" height="156" rx="8" fill="#00a0e9" stroke="#007ab8" stroke-width="2"/>
+                <rect x="10" y="10" width="110" height="40" rx="4" fill="#fff"/>
+                <text x="65" y="35" text-anchor="middle" fill="#00a0e9" font-size="14" font-family="Arial,sans-serif" font-weight="bold">省エネラベル</text>
+                <rect x="10" y="58" width="110" height="55" rx="4" fill="#fff4"/>
+                <!-- star rating bars -->
+                <text x="65" y="78" text-anchor="middle" fill="#fff" font-size="11" font-family="Arial,sans-serif">★★★★☆</text>
+                <rect x="15" y="85" width="100" height="12" rx="2" fill="#fff3"/>
+                <rect x="15" y="85" width="75" height="12" rx="2" fill="#fff"/>
+                <text x="65" y="116" text-anchor="middle" fill="#fff" font-size="9" font-family="Arial,sans-serif">年間消費電力量</text>
+                <text x="65" y="130" text-anchor="middle" fill="#ffe" font-size="14" font-family="Arial,sans-serif" font-weight="bold">000 kWh</text>
+                <text x="65" y="150" text-anchor="middle" fill="#cef" font-size="7" font-family="Arial,sans-serif">省エネ基準達成率 000%</text>
+              </svg>
+              <div class="image-note">※SVG表現</div>
+            </td>
+            <td>
+              <div class="mark-name">統一省エネラベル <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">Unified Energy Label</div>
+            </td>
+            <td><span class="badge badge-energy">省エネ</span><span class="badge badge-elec">電気・電子</span></td>
+            <td>家電製品（エアコン、冷蔵庫、テレビ、照明、洗濯機、給湯器など）</td>
+            <td class="org"><strong>経済産業省</strong>（省エネ法 特定機器）</td>
+            <td class="desc">省エネ法に基づき特定家電製品に表示義務のある省エネ性能ラベル。多段階評価（星マーク）・年間消費電力量・省エネ基準達成率を一目で確認できる。2006年に現行の統一デザインに整備。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/ecomark.svg" alt="エコマーク">
+            </td>
+            <td>
+              <div class="mark-name">エコマーク <span class="mandatory-badge voluntary">任意</span></div>
+              <div class="mark-name-en">Eco Mark</div>
+            </td>
+            <td><span class="badge badge-env">環境</span></td>
+            <td>文具、家電、建材、衣類、食品容器など幅広い製品</td>
+            <td class="org"><strong>公益財団法人日本環境協会</strong></td>
+            <td class="desc">生産から廃棄までのライフサイクル全体で環境負荷が少ない製品に付与されるマーク。1989年に日本最初の環境ラベル制度として創設。ISO 14024 Type I に準拠。</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== EU・ヨーロッパ ===== -->
+  <section class="section-block eu-section" id="eu">
+    <div class="section-header">
+      <h2>🇪🇺 EU・ヨーロッパの認証マーク</h2>
+      <span class="count">5マーク</span>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ロゴ</th>
+            <th>マーク名</th>
+            <th>分野</th>
+            <th>対象製品</th>
+            <th>発行機関</th>
+            <th>概要</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/ce.svg" alt="CEマーク">
+            </td>
+            <td>
+              <div class="mark-name">CEマーク <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">Conformité Européenne</div>
+            </td>
+            <td><span class="badge badge-safety">安全</span><span class="badge badge-general">工業</span></td>
+            <td>EU市場向け電気機器、機械、医療機器、建材、玩具など幅広い製品</td>
+            <td class="org"><strong>欧州委員会</strong>（メーカー自己宣言または認定機関）</td>
+            <td class="desc">EU指令・規則への適合を示す強制マーク。EU域内で販売される多くの製品に義務付けられており、安全性・電磁適合性・環境性能などの要件を満たすことを示す。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/rohs.svg" alt="RoHSマーク">
+            </td>
+            <td>
+              <div class="mark-name">RoHSマーク <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">Restriction of Hazardous Substances</div>
+            </td>
+            <td><span class="badge badge-elec">電気・電子</span><span class="badge badge-env">環境</span></td>
+            <td>電気・電子機器（EEE）全般</td>
+            <td class="org"><strong>欧州委員会</strong>（EU指令 2011/65/EU）</td>
+            <td class="desc">EU RoHS指令に基づき、電子機器に含まれる有害物質（鉛・水銀・カドミウム・六価クロム・臭素系難燃剤等）を制限。日本のJ-MOSSに相当する。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/eu_organic.svg" alt="EU有機マーク">
+            </td>
+            <td>
+              <div class="mark-name">EU有機ロゴ（ユーロリーフ） <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">EU Organic Logo (Euro-leaf)</div>
+            </td>
+            <td><span class="badge badge-food">食品</span><span class="badge badge-env">有機</span></td>
+            <td>EU域内で販売される有機農産物・有機加工食品</td>
+            <td class="org"><strong>欧州委員会</strong>（EU規則 2018/848）</td>
+            <td class="desc">EU産有機食品への表示が義務付けられる「ユーロリーフ」マーク。緑の背景に白い葉のデザインで、EUの有機農業規則に適合した農産物・加工品を示す。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/gs.svg" alt="GSマーク" style="max-height:80px">
+            </td>
+            <td>
+              <div class="mark-name">GSマーク <span class="mandatory-badge voluntary">任意</span></div>
+              <div class="mark-name-en">Geprüfte Sicherheit (Tested Safety)</div>
+            </td>
+            <td><span class="badge badge-safety">安全</span><span class="badge badge-general">消費財</span></td>
+            <td>家電、工具、医療機器、玩具など消費者向け製品</td>
+            <td class="org"><strong>ドイツ認定安全機関</strong>（TÜV、VDEなど）</td>
+            <td class="desc">ドイツの「製品安全法（ProdSG）」に基づく任意安全認証マーク。EU指令を超えた厳しいドイツ安全基準への適合を示し、ヨーロッパ全体で高い信頼性を持つ。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <!-- EU Ecolabel: inline SVG representation (Flower) -->
+              <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" width="75">
+                <rect x="2" y="2" width="116" height="136" rx="10" fill="#007b3a" stroke="#005a2a" stroke-width="2"/>
+                <!-- flower petals -->
+                <g transform="translate(60, 60)">
+                  <ellipse cx="0" cy="-22" rx="9" ry="16" fill="#fff" opacity="0.9" transform="rotate(0)"/>
+                  <ellipse cx="0" cy="-22" rx="9" ry="16" fill="#fff" opacity="0.9" transform="rotate(45)"/>
+                  <ellipse cx="0" cy="-22" rx="9" ry="16" fill="#fff" opacity="0.9" transform="rotate(90)"/>
+                  <ellipse cx="0" cy="-22" rx="9" ry="16" fill="#fff" opacity="0.9" transform="rotate(135)"/>
+                  <ellipse cx="0" cy="-22" rx="9" ry="16" fill="#fff" opacity="0.9" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-22" rx="9" ry="16" fill="#fff" opacity="0.9" transform="rotate(225)"/>
+                  <ellipse cx="0" cy="-22" rx="9" ry="16" fill="#fff" opacity="0.9" transform="rotate(270)"/>
+                  <ellipse cx="0" cy="-22" rx="9" ry="16" fill="#fff" opacity="0.9" transform="rotate(315)"/>
+                  <!-- EU stars center -->
+                  <circle cx="0" cy="0" r="12" fill="#003399"/>
+                  <text x="0" y="4" text-anchor="middle" fill="#fc0" font-size="10">★</text>
+                </g>
+                <text x="60" y="112" text-anchor="middle" fill="#fff" font-size="9" font-family="Arial,sans-serif">EU Ecolabel</text>
+                <text x="60" y="126" text-anchor="middle" fill="#c0f0c0" font-size="8" font-family="Arial,sans-serif">欧州エコラベル</text>
+              </svg>
+              <div class="image-note">※SVG表現</div>
+            </td>
+            <td>
+              <div class="mark-name">欧州エコラベル（EUフラワー） <span class="mandatory-badge voluntary">任意</span></div>
+              <div class="mark-name-en">EU Ecolabel (EU Flower)</div>
+            </td>
+            <td><span class="badge badge-env">環境</span></td>
+            <td>家庭用洗剤、塗料、紙製品、繊維製品、観光サービスなど</td>
+            <td class="org"><strong>欧州委員会</strong>（EU規則 66/2010/EC）</td>
+            <td class="desc">EU全域で通用する任意の環境ラベル。製品のライフサイクル全体（原料採取～廃棄）にわたる環境影響を評価し、優れた環境性能を持つ製品・サービスに付与される。</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 北米 ===== -->
+  <section class="section-block na-section" id="na">
+    <div class="section-header">
+      <h2>🇺🇸 北米の認証マーク</h2>
+      <span class="count">4マーク</span>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ロゴ</th>
+            <th>マーク名</th>
+            <th>分野</th>
+            <th>対象製品</th>
+            <th>発行機関</th>
+            <th>概要</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/ul.svg" alt="ULマーク" style="max-height:80px">
+            </td>
+            <td>
+              <div class="mark-name">UL Listed <span class="mandatory-badge voluntary">任意</span></div>
+              <div class="mark-name-en">Underwriters Laboratories</div>
+            </td>
+            <td><span class="badge badge-safety">安全</span><span class="badge badge-elec">電気・電子</span></td>
+            <td>電気機器、電子部品、建材、産業機械など幅広い製品</td>
+            <td class="org"><strong>UL LLC</strong>（旧 Underwriters Laboratories）</td>
+            <td class="desc">米国最大の独立安全認証機関ULによる認証マーク。アメリカ・カナダでの市場参入に事実上必須とされる場合も多く、国際的にも高い信頼性を持つ。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/fcc.svg" alt="FCCマーク">
+            </td>
+            <td>
+              <div class="mark-name">FCC ID <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">Federal Communications Commission</div>
+            </td>
+            <td><span class="badge badge-telecom">通信・電子</span><span class="badge badge-elec">電気</span></td>
+            <td>無線機器、電子機器（電磁輻射を発する全製品）</td>
+            <td class="org"><strong>米国連邦通信委員会（FCC）</strong></td>
+            <td class="desc">米国FCC規則Part 15等に基づく強制認証。無線周波数を使用・放出する電子機器の米国市場販売に必須。電磁障害（EMI）が規制値以内であることを証明する。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/energy_star.svg" alt="Energy Starマーク">
+            </td>
+            <td>
+              <div class="mark-name">Energy Star <span class="mandatory-badge voluntary">任意</span></div>
+              <div class="mark-name-en">ENERGY STAR</div>
+            </td>
+            <td><span class="badge badge-energy">省エネ</span><span class="badge badge-elec">電気</span></td>
+            <td>パソコン、冷蔵庫、洗濯機、エアコン、照明、建築物など</td>
+            <td class="org"><strong>米国環境保護庁（EPA）</strong></td>
+            <td class="desc">1992年に米EPA・エネルギー省が創設した省エネ認証ラベル。基準を超えたエネルギー効率を持つ製品・建物に付与される。日本版「省エネラベリング制度」の参考にもなった。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/usda_organic.svg" alt="USDA Organicマーク">
+            </td>
+            <td>
+              <div class="mark-name">USDA Organic <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">US Department of Agriculture Organic</div>
+            </td>
+            <td><span class="badge badge-food">食品</span><span class="badge badge-env">有機</span></td>
+            <td>有機農産物・有機加工食品・有機繊維製品</td>
+            <td class="org"><strong>米国農務省（USDA）</strong></td>
+            <td class="desc">米国の国家有機プログラム（NOP）に基づく有機認証マーク。「オーガニック」表示にはUSDА認定機関による認証が必要。日本の有機JASと相互承認協定が存在する。</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== アジア ===== -->
+  <section class="section-block asia-section" id="asia">
+    <div class="section-header">
+      <h2>🌏 アジアの認証マーク</h2>
+      <span class="count">2マーク</span>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ロゴ</th>
+            <th>マーク名</th>
+            <th>分野</th>
+            <th>対象製品</th>
+            <th>発行機関</th>
+            <th>概要</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/ccc.svg" alt="CCCマーク">
+            </td>
+            <td>
+              <div class="mark-name">CCC（3C）マーク <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">China Compulsory Certification</div>
+            </td>
+            <td><span class="badge badge-safety">安全</span><span class="badge badge-elec">電気・電子</span></td>
+            <td>電気機器、自動車部品、医療機器など（強制認証目録製品 22カテゴリ）</td>
+            <td class="org"><strong>中国国家認証認可監督管理委員会（CNCA）</strong></td>
+            <td class="desc">中国市場向け強制認証制度（2002年〜）。対象品目の中国向け輸出・販売にはCCC取得が必須。SAC/CQC等の認定試験機関による審査を受ける。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/kc.png" alt="KCマーク" style="max-height:80px">
+            </td>
+            <td>
+              <div class="mark-name">KCマーク <span class="mandatory-badge mandatory">法定</span></div>
+              <div class="mark-name-en">Korea Certification Mark</div>
+            </td>
+            <td><span class="badge badge-safety">安全</span><span class="badge badge-elec">電気・電子</span><span class="badge badge-telecom">通信</span></td>
+            <td>電気用品、放送通信機器、生活用品（韓国向け販売製品）</td>
+            <td class="org"><strong>韓国国立電波研究院（RRA）・韓国産業安全保健公団（KOSHA）等</strong></td>
+            <td class="desc">2009年に複数の認証制度を統合した韓国の強制認証マーク。電気安全法・電磁波法・生活用品安全法等に基づき、韓国市場での販売に必要な各種規制に適合することを示す。</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 国際 ===== -->
+  <section class="section-block intl-section" id="intl">
+    <div class="section-header">
+      <h2>🌐 国際認証マーク</h2>
+      <span class="count">6マーク</span>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ロゴ</th>
+            <th>マーク名</th>
+            <th>分野</th>
+            <th>対象製品</th>
+            <th>発行機関</th>
+            <th>概要</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/bluetooth.svg" alt="Bluetooth">
+            </td>
+            <td>
+              <div class="mark-name">Bluetooth認証 <span class="mandatory-badge mandatory">義務</span></div>
+              <div class="mark-name-en">Bluetooth Qualification</div>
+            </td>
+            <td><span class="badge badge-wireless">無線</span></td>
+            <td>Bluetooth機能を搭載するすべての製品（スマートフォン、ヘッドホン、キーボードなど）</td>
+            <td class="org"><strong>Bluetooth SIG</strong>（Bluetooth Special Interest Group）</td>
+            <td class="desc">Bluetooth規格への適合を証明する認証。Bluetooth機能を搭載する製品はBluetooth SIGへの加盟・認証登録が必須で、マークの使用にはライセンスが必要。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/wifi.svg" alt="Wi-Fi">
+            </td>
+            <td>
+              <div class="mark-name">Wi-Fi CERTIFIED™ <span class="mandatory-badge mandatory">義務</span></div>
+              <div class="mark-name-en">Wi-Fi Alliance Certification</div>
+            </td>
+            <td><span class="badge badge-wireless">無線LAN</span></td>
+            <td>Wi-Fi（IEEE 802.11）機能を搭載する製品全般</td>
+            <td class="org"><strong>Wi-Fi Alliance</strong></td>
+            <td class="desc">Wi-Fi規格への相互接続性・セキュリティ・信頼性を保証する認証マーク。「Wi-Fi CERTIFIED」マークの使用はWi-Fi Alliance会員による認証を受けた製品のみに限られる。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/fsc.png" alt="FSC認証" style="max-height:80px">
+            </td>
+            <td>
+              <div class="mark-name">FSC認証 <span class="mandatory-badge voluntary">任意</span></div>
+              <div class="mark-name-en">Forest Stewardship Council</div>
+            </td>
+            <td><span class="badge badge-forest">森林・環境</span></td>
+            <td>木材・紙製品、木製家具、木材パルプ由来製品など</td>
+            <td class="org"><strong>森林管理協議会（FSC）</strong></td>
+            <td class="desc">環境・社会・経済的に適切に管理された森林から産出された木材・紙製品に付与される国際認証。世界最大の森林認証制度として、日本をはじめ世界80カ国以上で普及している。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/msc.svg" alt="MSC認証">
+            </td>
+            <td>
+              <div class="mark-name">MSCエコラベル <span class="mandatory-badge voluntary">任意</span></div>
+              <div class="mark-name-en">Marine Stewardship Council</div>
+            </td>
+            <td><span class="badge badge-forest">水産・環境</span><span class="badge badge-food">食品</span></td>
+            <td>水産物（魚介類、缶詰、冷凍食品など）</td>
+            <td class="org"><strong>海洋管理協議会（MSC）</strong></td>
+            <td class="desc">持続可能な漁業から産出された水産物に付与される国際認証。乱獲を防ぎ、海洋生態系に配慮した漁業を認証する。認証漁業から製品まで完全なトレーサビリティを確保。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/fairtrade.svg" alt="Fairtrade">
+            </td>
+            <td>
+              <div class="mark-name">フェアトレード認証 <span class="mandatory-badge voluntary">任意</span></div>
+              <div class="mark-name-en">Fairtrade Certification</div>
+            </td>
+            <td><span class="badge badge-trade">フェアトレード</span><span class="badge badge-food">食品</span></td>
+            <td>コーヒー、カカオ、砂糖、バナナ、綿花など農産物・加工品・繊維製品</td>
+            <td class="org"><strong>Fairtrade International（国際フェアトレードラベル機構）</strong></td>
+            <td class="desc">開発途上国の生産者・労働者の権利保護、公正な価格・労働条件を保証する国際認証。世界120以上の国で認知される最大規模のフェアトレード認証制度。</td>
+          </tr>
+
+          <tr>
+            <td class="logo-cell">
+              <img src="images/usb.svg" alt="USB認証" style="max-height:70px">
+            </td>
+            <td>
+              <div class="mark-name">USB認証 <span class="mandatory-badge mandatory">義務</span></div>
+              <div class="mark-name-en">USB Implementers Forum (USB-IF)</div>
+            </td>
+            <td><span class="badge badge-elec">電気・電子</span><span class="badge badge-wireless">接続</span></td>
+            <td>USB機器全般（ケーブル、充電器、ハブ、コネクタ、ポート搭載製品）</td>
+            <td class="org"><strong>USB Implementers Forum（USB-IF）</strong></td>
+            <td class="desc">USB規格への準拠を示す認証マーク。USB-IFに登録された会員企業が、認定試験をパスした製品にロゴを使用できる。USB Type-C・USB4など新規格でも認証取得が普及している。</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>製品認証マーク一覧 — ロゴ画像は各公式機関（METI・農林水産省・ecomark.jp・Wikimedia Commons）より取得。</p>
+  <p style="margin-top:0.5rem">掲載内容は参考情報です。最新の認証要件は各発行機関の公式情報をご確認ください。</p>
+</footer>
+
+</body>
+</html>
